@@ -59,14 +59,18 @@ const HostBootdiskButtons = () => {
 
   let content = null;
   if (options.bootdiskDownloadable) {
-    content = options.actions.map((action, i) => (
+    content = options.actions.map(action => (
       <DropdownItem
-        key={`bootdisk-${i}`}
+        key={action.link}
         to={foremanUrl(action.link)}
         isDisabled={action.disabled}
         description={action.description}
         icon={iconComponent(action.icon)}
-        ouiaId={`bootdisk button ${i}`}
+        ouiaId={
+          action.icon
+            ? `host-bootdisk-${action.icon.replace('_', '-')}`
+            : 'host-bootdisk-action'
+        }
       >
         {action.title}
       </DropdownItem>
@@ -75,8 +79,7 @@ const HostBootdiskButtons = () => {
     content = (
       <DropdownItem
         key="bootdisk-unavailable"
-        ouiaId="bootdisk button unavailable"
-        component="button"
+        ouiaId="host-bootdisk-unavailable"
         to="#"
         tooltipProps={{
           content: sprintf(
@@ -97,15 +100,16 @@ const HostBootdiskButtons = () => {
     <>
       <Divider component="li" />
       <DropdownGroup
-        className="bootdisk-group-group"
+        className="bootdisk-buttons"
         label={__('Boot disk')}
+        labelHeadingLevel="h3"
         key="bootdisk-group"
       >
         <DropdownList>
           {isLoading ? <Loading showText={false} /> : content}
         </DropdownList>
       </DropdownGroup>
-      <Divider key="separator" />
+      <Divider component="li" key="separator" />
     </>
   );
 };

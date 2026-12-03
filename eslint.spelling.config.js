@@ -34,6 +34,7 @@ module.exports = {
           'jed',
           'jsx',
           'kickstart',
+          'menuitem',
           'mkisofs',
           'noopener',
           'noreferrer',
